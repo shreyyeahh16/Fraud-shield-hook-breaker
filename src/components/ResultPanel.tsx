@@ -168,19 +168,20 @@ export function ResultPanel({
         <h3 id="do-now-heading" className="text-[1.2rem] font-bold text-slate-900">
           Do this right now
         </h3>
-        <ol className="space-y-3">
+        <ol className="space-y-3" aria-label="Recommended immediate actions">
           {result.doRightNow.map((step, index) => (
             <li
               key={`${index}-${step}`}
+              aria-label={`Step ${index + 1}: ${step}`}
               className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4"
             >
-              <span
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 font-bold text-white tabular-nums"
-                aria-hidden="true"
-              >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 font-bold text-white tabular-nums">
                 {index + 1}
               </span>
-              <span className="pt-0.5 font-medium text-slate-900">{step}</span>
+              <span className="pt-0.5 font-medium text-slate-900">
+                <span className="font-bold text-slate-950">Step {index + 1}: </span>
+                {step}
+              </span>
             </li>
           ))}
         </ol>
@@ -200,7 +201,7 @@ export function ResultPanel({
             type="button"
             onClick={handleReadAloud}
             aria-pressed={isSpeaking}
-            aria-label={isSpeaking ? 'Stop reading script aloud' : 'Read script out loud'}
+            aria-label={isSpeaking ? 'Stop reading script aloud' : 'Read out loud'}
             className="flex min-h-[56px] w-full sm:w-auto items-center justify-center gap-3 rounded-2xl border-2 border-[#0f4c81] bg-white px-6 py-3 font-bold text-[#0f4c81] transition-colors hover:bg-sky-50 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
           >
             {isSpeaking ? (
@@ -250,7 +251,7 @@ export function ResultPanel({
           href={TRUSTED_CONTACTS.chakshuUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Report this scam number on Chakshu portal in a new tab"
+          aria-label="Report this number on Chakshu portal in a new tab"
           className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-400 bg-white px-6 py-4 font-bold text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <ExternalLink className="h-6 w-6 shrink-0" aria-hidden="true" />
@@ -261,7 +262,7 @@ export function ResultPanel({
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Send a safety warning to family on WhatsApp in a new tab"
+          aria-label="Send a warning to my family on WhatsApp in a new tab"
           className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-emerald-800 bg-emerald-50 px-6 py-4 font-bold text-emerald-950 transition-colors hover:bg-emerald-100 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <MessageCircle className="h-6 w-6 shrink-0" aria-hidden="true" />
@@ -271,7 +272,7 @@ export function ResultPanel({
         <button
           type="button"
           onClick={onCheckAgain}
-          aria-label="Check another call or message"
+          aria-label="Check again for another call or message"
           className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border border-slate-300 bg-slate-100 px-6 py-4 font-bold text-slate-900 transition-colors hover:bg-slate-200 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <RotateCcw className="h-6 w-6 shrink-0" aria-hidden="true" />

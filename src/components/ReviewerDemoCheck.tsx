@@ -44,9 +44,10 @@ export function ReviewerDemoCheck({ onClose }: ReviewerDemoCheckProps) {
           type="button"
           onClick={onClose}
           aria-label="Close demo check"
-          className="flex min-h-[56px] min-w-[56px] shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100"
+          className="flex min-h-[56px] shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-4 text-slate-800 hover:bg-slate-100"
         >
-          <X className="h-6 w-6" aria-hidden="true" />
+          <X className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span className="font-semibold">Close</span>
         </button>
       </div>
 

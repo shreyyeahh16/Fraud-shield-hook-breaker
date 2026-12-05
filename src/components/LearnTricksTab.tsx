@@ -16,13 +16,11 @@ export function LearnTricksTab() {
         {LEARN_TRICKS_CARDS.map((card, index) => (
           <article
             key={card.id}
+            aria-label={`Trick ${index + 1}: ${card.title}`}
             className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-7 space-y-5 shadow-sm"
           >
             <div className="flex items-center gap-3">
-              <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0f4c81] font-bold text-white tabular-nums"
-                aria-hidden="true"
-              >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0f4c81] font-bold text-white tabular-nums">
                 {index + 1}
               </span>
               <h3 className="text-[1.25rem] font-bold text-slate-950">

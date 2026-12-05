@@ -1,6 +1,48 @@
 import { ArrowLeft, ExternalLink, Phone, ShieldAlert } from 'lucide-react';
 import { EMERGENCY_STEPS, TRUSTED_CONTACTS } from '../lib/scamData';
 
+interface EmergencyStepsListProps {
+  compact?: boolean;
+}
+
+/**
+ * Renders the ordered emergency recovery steps as plain, labeled HTML list items.
+ */
+export function EmergencyStepsList({ compact = false }: EmergencyStepsListProps) {
+  return (
+    <ol
+      className={compact ? 'space-y-3' : 'space-y-4'}
+      aria-label="Five urgent recovery steps"
+    >
+      {EMERGENCY_STEPS.map((step, index) => (
+        <li
+          key={step}
+          aria-label={`Step ${index + 1}: ${step}`}
+          className={
+            compact
+              ? 'flex items-start gap-3 rounded-2xl border border-red-100 bg-red-50/60 p-4 text-slate-900'
+              : 'flex items-start gap-4 rounded-2xl border border-red-200 bg-white p-4 sm:p-5'
+          }
+        >
+          <span
+            className={
+              compact
+                ? 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-700 text-[0.9rem] font-bold text-white tabular-nums'
+                : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-700 font-bold text-white tabular-nums'
+            }
+          >
+            {index + 1}
+          </span>
+          <span className={compact ? 'pt-0.5 font-medium' : 'pt-1 font-medium text-slate-900'}>
+            <span className="font-bold text-red-900">Step {index + 1}: </span>
+            {step}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 interface EmergencyPanelProps {
   onBack: () => void;
 }
@@ -28,22 +70,7 @@ export function EmergencyPanel({ onBack }: EmergencyPanelProps) {
         Acting quickly gives your bank and cyber police the best chance to freeze the money. Follow these five steps in order:
       </p>
 
-      <ol className="space-y-4">
-        {EMERGENCY_STEPS.map((step, index) => (
-          <li
-            key={step}
-            className="flex items-start gap-4 rounded-2xl border border-red-200 bg-white p-4 sm:p-5"
-          >
-            <span
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-700 font-bold text-white tabular-nums"
-              aria-hidden="true"
-            >
-              {index + 1}
-            </span>
-            <span className="pt-1 font-medium text-slate-900">{step}</span>
-          </li>
-        ))}
-      </ol>
+      <EmergencyStepsList />
 
       <div className="space-y-3 pt-2">
         <a
@@ -69,7 +96,7 @@ export function EmergencyPanel({ onBack }: EmergencyPanelProps) {
         <button
           type="button"
           onClick={onBack}
-          aria-label="Go back to Check Now screen"
+          aria-label="Back to Check Now screen"
           className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <ArrowLeft className="h-5 w-5 shrink-0" aria-hidden="true" />

@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   Trash2,
 } from 'lucide-react';
-import { EmergencyPanel } from './components/EmergencyPanel';
+import { EmergencyPanel, EmergencyStepsList } from './components/EmergencyPanel';
 import { LearnTricksTab } from './components/LearnTricksTab';
 import { ResultPanel } from './components/ResultPanel';
 import { ReviewerDemoCheck } from './components/ReviewerDemoCheck';
@@ -301,14 +301,21 @@ export default function App() {
             type="button"
             onClick={() => setLargeText((prev) => !prev)}
             aria-pressed={largeText}
-            aria-label={largeText ? 'Use standard text size' : 'Make text larger'}
-            className={`flex min-h-[56px] min-w-[64px] shrink-0 items-center justify-center rounded-2xl border-2 px-4 font-extrabold transition-colors ${
+            aria-label={
+              largeText
+                ? 'A+ Standard text: switch to standard text size'
+                : 'A+ Larger text: make text larger'
+            }
+            className={`flex min-h-[56px] min-w-[64px] shrink-0 items-center justify-center gap-2 rounded-2xl border-2 px-4 font-extrabold transition-colors ${
               largeText
                 ? 'border-[#0f4c81] bg-[#0f4c81] text-white'
                 : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-100'
             }`}
           >
-            A+
+            <span>A+</span>
+            <span className="text-[0.85rem] font-bold">
+              {largeText ? 'Standard text' : 'Larger text'}
+            </span>
           </button>
         </header>
 
@@ -323,6 +330,7 @@ export default function App() {
               type="button"
               role="tab"
               id="tab-check"
+              aria-label="Check Now"
               aria-selected={activeTab === 'check'}
               aria-controls="panel-check"
               onClick={() => {
@@ -340,6 +348,7 @@ export default function App() {
               type="button"
               role="tab"
               id="tab-learn"
+              aria-label="Learn the Tricks"
               aria-selected={activeTab === 'learn'}
               aria-controls="panel-learn"
               onClick={() => {
@@ -419,6 +428,7 @@ export default function App() {
                         return (
                           <button
                             key={option.id}
+                            id={`scam-cue-${option.id}`}
                             type="button"
                             aria-pressed={isSelected}
                             aria-label={option.label}
@@ -465,7 +475,7 @@ export default function App() {
                           aria-pressed={isListening}
                           aria-label={
                             isListening
-                              ? 'Stop voice input'
+                              ? 'Stop listening to voice input'
                               : 'Tap to speak what they said'
                           }
                           className={`flex min-h-[56px] items-center gap-2.5 rounded-xl border-2 px-5 py-3 font-bold transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81] ${
@@ -526,31 +536,35 @@ export default function App() {
                       <h3 id="samples-heading" className="font-bold text-slate-800">
                         Try an example
                       </h3>
-                      {(selectedCardIds.length > 0 || callerText.length > 0) && (
-                        <button
-                          type="button"
-                          onClick={handleClearForm}
-                          aria-label="Clear selected options and typed text"
-                          className="flex min-h-[56px] items-center gap-2 rounded-xl px-4 py-2 font-semibold text-slate-700 hover:bg-slate-200 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
-                        >
-                          <Trash2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-                          <span>Clear</span>
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={handleClearForm}
+                        aria-label="Clear selected options and typed text"
+                        className="flex min-h-[56px] items-center gap-2 rounded-xl px-4 py-2 font-semibold text-slate-700 hover:bg-slate-200 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
+                      >
+                        <Trash2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+                        <span>Clear</span>
+                      </button>
                     </div>
 
-                    <div className="space-y-3">
+                    <div className="space-y-3" role="group" aria-labelledby="samples-heading">
                       {SAMPLE_SCENARIOS.map((sample) => (
                         <button
                           key={sample.id}
+                          id={`sample-${sample.id}`}
                           type="button"
                           onClick={() => handleApplySample(sample)}
                           aria-label={`Fill example: ${sample.buttonLabel}`}
-                          className="flex min-h-[56px] w-full items-center justify-between rounded-2xl border border-slate-300 bg-white px-5 py-3 text-left font-semibold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
+                          className="flex min-h-[56px] w-full flex-col items-start gap-1.5 rounded-2xl border border-slate-300 bg-white px-5 py-4 text-left text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
                         >
-                          <span>{sample.buttonLabel}</span>
-                          <span className="ml-3 shrink-0 font-bold text-[#0f4c81]">
-                            Fill
+                          <div className="flex w-full items-center justify-between gap-3">
+                            <span className="font-bold text-slate-950">{sample.buttonLabel}</span>
+                            <span className="shrink-0 font-bold text-[#0f4c81]">
+                              Fill example
+                            </span>
+                          </div>
+                          <span className="text-[0.9rem] font-normal leading-snug text-slate-700">
+                            {sample.text}
                           </span>
                         </button>
                       ))}
@@ -584,6 +598,20 @@ export default function App() {
                       <span>Check now</span>
                     )}
                   </button>
+
+                  {/* Plain-HTML Emergency Steps Reference */}
+                  <section
+                    aria-labelledby="emergency-steps-heading"
+                    className="rounded-3xl border border-red-200 bg-white p-5 sm:p-6 space-y-4"
+                  >
+                    <h3
+                      id="emergency-steps-heading"
+                      className="text-[1.15rem] font-bold text-red-950"
+                    >
+                      Emergency steps if you already sent money or shared an OTP
+                    </h3>
+                    <EmergencyStepsList compact />
+                  </section>
                 </form>
               )}
             </div>
@@ -602,18 +630,33 @@ export default function App() {
             Private by design: nothing you tap or type is stored or logged.
           </p>
           <p>
-            Cyber crime helpline: <a href="tel:1930" className="font-bold text-slate-950 underline">1930</a>
+            Cyber crime helpline:{' '}
+            <a
+              href="tel:1930"
+              aria-label="Call 1930 cyber crime helpline"
+              className="font-bold text-slate-950 underline"
+            >
+              1930
+            </a>
             <span aria-hidden="true"> · </span>
             <a
               href="https://cybercrime.gov.in"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Open cybercrime.gov.in in a new tab"
               className="font-bold text-slate-950 underline"
             >
               cybercrime.gov.in
             </a>
             <span aria-hidden="true"> · </span>
-            Emergency threat: <a href="tel:112" className="font-bold text-slate-950 underline">112</a>
+            Emergency threat:{' '}
+            <a
+              href="tel:112"
+              aria-label="Call 112 emergency threat helpline"
+              className="font-bold text-slate-950 underline"
+            >
+              112
+            </a>
           </p>
 
           <div>
@@ -621,7 +664,7 @@ export default function App() {
               type="button"
               onClick={() => setShowDemoCheck((prev) => !prev)}
               aria-expanded={showDemoCheck}
-              aria-label="Toggle local rule engine demo check for reviewers"
+              aria-label="Demo check (for reviewers): toggle local rule engine check"
               className="inline-flex min-h-[56px] items-center font-semibold text-[#0f4c81] underline hover:text-[#0c3d68] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
             >
               Demo check (for reviewers)
