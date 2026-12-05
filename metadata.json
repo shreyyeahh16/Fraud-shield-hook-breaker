@@ -1,0 +1,6 @@
+{
+  "name": "Fraud Shield: Hook Breaker",
+  "description": "A calm, high-accessibility guide to spot phone and message scam pressure tactics in India and know what to do right away.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
