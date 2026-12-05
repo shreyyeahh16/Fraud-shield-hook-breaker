@@ -1,4 +1,4 @@
-{
+{"installCommand": "npm install --legacy-peer-deps",
   "functions": {
     "api/check.js": {
       "maxDuration": 30
