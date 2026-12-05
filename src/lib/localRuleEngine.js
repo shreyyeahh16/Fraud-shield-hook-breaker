@@ -15,8 +15,12 @@ export function normalizeSelectedCardIds(input) {
   return unique;
 }
 
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function containsAny(text, terms) {
-  return terms.some((term) => text.includes(term));
+  return terms.some((term) => new RegExp(`\\b${escapeRegExp(term)}\\b`, 'i').test(text));
 }
 
 function trimToMaxWords(value, maxWords) {
@@ -147,7 +151,7 @@ export function evaluateLocally(selectedCardIds, callerText) {
   const hasUrgency =
     hasStayOnCall ||
     hasFamilyEmergency ||
-    containsAny(text, ['urgent', 'right now', 'immediately', 'today', 'blocked', 'within', 'minutes', 'hours']);
+    containsAny(text, ['urgent', 'urgently', 'right now', 'immediately', 'blocked', 'within minutes', 'within hours']);
 
   const tactics = [];
   if (hasAuthority || hasArrest) tactics.push('Fake authority');

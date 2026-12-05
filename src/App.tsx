@@ -363,7 +363,8 @@ export default function App() {
             <button
               type="button"
               onClick={handleOpenEmergency}
-              className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl bg-red-700 px-6 py-4 text-center font-bold text-white shadow-sm transition-colors hover:bg-red-800 active:scale-[0.99]"
+              aria-label="I already sent money or shared an OTP. Open urgent recovery steps."
+              className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl bg-red-700 px-6 py-4 text-center font-bold text-white shadow-sm transition-colors hover:bg-red-800 active:scale-[0.99] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
             >
               <ShieldAlert className="h-6 w-6 shrink-0" aria-hidden="true" />
               <span>I already sent money or shared an OTP</span>
@@ -378,7 +379,12 @@ export default function App() {
               className="space-y-6"
             >
               {/* Top calm banner */}
-              <div className="rounded-3xl border border-sky-200 bg-sky-50 p-5 sm:p-6 text-slate-950">
+              <div
+                role="region"
+                aria-label="Reassurance reminder"
+                aria-live="polite"
+                className="rounded-3xl border border-sky-200 bg-sky-50 p-5 sm:p-6 text-slate-950"
+              >
                 <p className="font-bold leading-snug text-sky-950">
                   You can hang up right now. Real police, banks and courts will never mind.
                 </p>
@@ -414,10 +420,10 @@ export default function App() {
                           <button
                             key={option.id}
                             type="button"
-                            role="checkbox"
-                            aria-checked={isSelected}
+                            aria-pressed={isSelected}
+                            aria-label={option.label}
                             onClick={() => toggleCard(option.id)}
-                            className={`flex min-h-[64px] w-full items-center gap-4 rounded-2xl border-2 px-5 py-4 text-left transition-colors ${
+                            className={`flex min-h-[64px] w-full items-center gap-4 rounded-2xl border-2 px-5 py-4 text-left transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81] ${
                               isSelected
                                 ? 'border-[#0f4c81] bg-sky-50 text-slate-950'
                                 : 'border-slate-300 bg-white text-slate-900 hover:border-slate-400 hover:bg-slate-50'
@@ -457,7 +463,12 @@ export default function App() {
                           type="button"
                           onClick={handleToggleSpeech}
                           aria-pressed={isListening}
-                          className={`flex min-h-[56px] items-center gap-2.5 rounded-xl border-2 px-5 py-3 font-bold transition-colors ${
+                          aria-label={
+                            isListening
+                              ? 'Stop voice input'
+                              : 'Tap to speak what they said'
+                          }
+                          className={`flex min-h-[56px] items-center gap-2.5 rounded-xl border-2 px-5 py-3 font-bold transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81] ${
                             isListening
                               ? 'border-red-700 bg-red-50 text-red-900'
                               : 'border-[#0f4c81] bg-sky-50 text-[#0f4c81] hover:bg-sky-100'
@@ -479,19 +490,20 @@ export default function App() {
                     </div>
 
                     {isListening && (
-                      <p role="status" className="font-semibold text-[#0f4c81]">
+                      <p role="status" aria-live="polite" className="font-semibold text-[#0f4c81]">
                         Listening now. Speak clearly in English…
                       </p>
                     )}
 
                     {micMessage && (
-                      <p role="status" className="rounded-xl bg-amber-50 p-3 font-medium text-amber-950">
+                      <p role="status" aria-live="polite" className="rounded-xl bg-amber-50 p-3 font-medium text-amber-950">
                         {micMessage}
                       </p>
                     )}
 
                     <textarea
                       id="caller-text-input"
+                      aria-label="Or type what they said"
                       rows={4}
                       maxLength={2000}
                       value={callerText}
@@ -500,7 +512,7 @@ export default function App() {
                         if (formError) setFormError(null);
                       }}
                       placeholder="Example: They said I am under digital arrest and asked me to transfer money."
-                      className="min-h-[128px] w-full rounded-2xl border-2 border-slate-300 bg-white p-4 text-slate-950 placeholder:text-slate-500 focus:border-[#0f4c81] focus:outline-none"
+                      className="min-h-[128px] w-full rounded-2xl border-2 border-slate-300 bg-white p-4 text-slate-950 placeholder:text-slate-500 focus:border-[#0f4c81] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
                     />
 
                     <p className="font-medium text-slate-700">
@@ -518,7 +530,8 @@ export default function App() {
                         <button
                           type="button"
                           onClick={handleClearForm}
-                          className="flex min-h-[56px] items-center gap-2 rounded-xl px-4 py-2 font-semibold text-slate-700 hover:bg-slate-200"
+                          aria-label="Clear selected options and typed text"
+                          className="flex min-h-[56px] items-center gap-2 rounded-xl px-4 py-2 font-semibold text-slate-700 hover:bg-slate-200 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
                         >
                           <Trash2 className="h-5 w-5 shrink-0" aria-hidden="true" />
                           <span>Clear</span>
@@ -532,7 +545,8 @@ export default function App() {
                           key={sample.id}
                           type="button"
                           onClick={() => handleApplySample(sample)}
-                          className="flex min-h-[56px] w-full items-center justify-between rounded-2xl border border-slate-300 bg-white px-5 py-3 text-left font-semibold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50"
+                          aria-label={`Fill example: ${sample.buttonLabel}`}
+                          className="flex min-h-[56px] w-full items-center justify-between rounded-2xl border border-slate-300 bg-white px-5 py-3 text-left font-semibold text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
                         >
                           <span>{sample.buttonLabel}</span>
                           <span className="ml-3 shrink-0 font-bold text-[#0f4c81]">
@@ -546,6 +560,7 @@ export default function App() {
                   {formError && (
                     <div
                       role="alert"
+                      aria-live="polite"
                       className="rounded-2xl border-2 border-red-700 bg-red-50 p-4 font-bold text-red-950"
                     >
                       {formError}
@@ -557,7 +572,8 @@ export default function App() {
                     type="submit"
                     disabled={isChecking}
                     aria-busy={isChecking}
-                    className="flex min-h-[64px] w-full items-center justify-center gap-3 rounded-2xl bg-[#0f4c81] px-6 py-4 text-[1.15rem] font-extrabold text-white shadow-sm transition-colors hover:bg-[#0c3d68] disabled:cursor-wait disabled:opacity-85"
+                    aria-label={isChecking ? 'Checking, please wait' : 'Check now'}
+                    className="flex min-h-[64px] w-full items-center justify-center gap-3 rounded-2xl bg-[#0f4c81] px-6 py-4 text-[1.15rem] font-extrabold text-white shadow-sm transition-colors hover:bg-[#0c3d68] disabled:cursor-wait disabled:opacity-85 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
                   >
                     {isChecking ? (
                       <>
@@ -605,7 +621,8 @@ export default function App() {
               type="button"
               onClick={() => setShowDemoCheck((prev) => !prev)}
               aria-expanded={showDemoCheck}
-              className="inline-flex min-h-[56px] items-center font-semibold text-[#0f4c81] underline hover:text-[#0c3d68]"
+              aria-label="Toggle local rule engine demo check for reviewers"
+              className="inline-flex min-h-[56px] items-center font-semibold text-[#0f4c81] underline hover:text-[#0c3d68] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
             >
               Demo check (for reviewers)
             </button>

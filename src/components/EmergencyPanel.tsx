@@ -9,6 +9,7 @@ export function EmergencyPanel({ onBack }: EmergencyPanelProps) {
   return (
     <section
       aria-labelledby="emergency-heading"
+      aria-live="polite"
       className="rounded-3xl border-2 border-red-700 bg-red-50 p-6 sm:p-8 shadow-sm space-y-6"
     >
       <div className="flex items-start gap-4">
@@ -47,7 +48,8 @@ export function EmergencyPanel({ onBack }: EmergencyPanelProps) {
       <div className="space-y-3 pt-2">
         <a
           href={`tel:${TRUSTED_CONTACTS.helplineNumber}`}
-          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl bg-red-700 px-6 py-4 font-bold text-white transition-colors hover:bg-red-800 active:scale-[0.99]"
+          aria-label="Call 1930 National Cyber Crime Helpline"
+          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl bg-red-700 px-6 py-4 font-bold text-white transition-colors hover:bg-red-800 active:scale-[0.99] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <Phone className="h-6 w-6 shrink-0" aria-hidden="true" />
           <span>Call 1930</span>
@@ -57,7 +59,8 @@ export function EmergencyPanel({ onBack }: EmergencyPanelProps) {
           href={TRUSTED_CONTACTS.cybercrimeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-900 bg-white px-6 py-4 font-bold text-slate-900 transition-colors hover:bg-slate-100"
+          aria-label="Open cybercrime.gov.in reporting portal in a new tab"
+          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-900 bg-white px-6 py-4 font-bold text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <ExternalLink className="h-6 w-6 shrink-0" aria-hidden="true" />
           <span>Open cybercrime.gov.in</span>
@@ -66,7 +69,8 @@ export function EmergencyPanel({ onBack }: EmergencyPanelProps) {
         <button
           type="button"
           onClick={onBack}
-          className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 transition-colors hover:bg-slate-100"
+          aria-label="Go back to Check Now screen"
+          className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <ArrowLeft className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>Back to Check Now</span>

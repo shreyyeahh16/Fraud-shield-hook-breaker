@@ -7,6 +7,8 @@ import {
 } from '../src/lib/localRuleEngine.js';
 
 const GEMINI_TIMEOUT_MS = 15_000;
+const MAX_CALLER_TEXT_LENGTH = 2000;
+const MAX_SELECTED_CARDS = 20;
 
 const SYSTEM_INSTRUCTION = `You are Fraud Shield: Hook Breaker, a calm safety helper for people in India facing scary or urgent phone calls, video calls, or messages.
 
@@ -48,17 +50,56 @@ function getApiKey() {
   return apiKey;
 }
 
-function parseRequestBody(rawBody) {
-  if (!rawBody) return {};
-  if (typeof rawBody === 'string') {
+function parseAndValidateBody(rawBody) {
+  let body = rawBody;
+  if (typeof body === 'string') {
+    if (body.length > 16_384) {
+      return { error: 'Request payload is too large.' };
+    }
     try {
-      const parsed = JSON.parse(rawBody);
-      return parsed && typeof parsed === 'object' ? parsed : {};
+      body = JSON.parse(body);
     } catch {
-      return {};
+      return { error: 'Invalid JSON request body.' };
     }
   }
-  return typeof rawBody === 'object' ? rawBody : {};
+
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return { error: 'Request body must be a JSON object.' };
+  }
+
+  if (body.selectedCardIds !== undefined) {
+    if (!Array.isArray(body.selectedCardIds)) {
+      return { error: 'selectedCardIds must be an array.' };
+    }
+    if (body.selectedCardIds.length > MAX_SELECTED_CARDS) {
+      return { error: 'Too many selected options.' };
+    }
+    if (body.selectedCardIds.some((item) => typeof item !== 'string')) {
+      return { error: 'selectedCardIds entries must be strings.' };
+    }
+  }
+
+  if (body.callerText !== undefined && body.callerText !== null) {
+    if (typeof body.callerText !== 'string') {
+      return { error: 'callerText must be a text string.' };
+    }
+    if (body.callerText.length > MAX_CALLER_TEXT_LENGTH) {
+      return {
+        error: `Message text is too long. Please keep it under ${MAX_CALLER_TEXT_LENGTH} characters.`,
+      };
+    }
+  }
+
+  const selectedCardIds = normalizeSelectedCardIds(body.selectedCardIds);
+  const callerText = typeof body.callerText === 'string' ? body.callerText.trim() : '';
+
+  if (selectedCardIds.length === 0 && callerText.length === 0) {
+    return {
+      error: 'Please tap at least one box or type what the caller said.',
+    };
+  }
+
+  return { selectedCardIds, callerText };
 }
 
 async function analyzeWithGemini(apiKey, selectedCardLabels, callerText) {
@@ -157,46 +198,51 @@ async function analyzeWithGemini(apiKey, selectedCardLabels, callerText) {
 
 // Intentionally never logs or stores request payloads to protect user privacy.
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ error: 'Method not allowed. Use POST.' });
-  }
-
-  const body = parseRequestBody(req.body);
-  const selectedCardIds = normalizeSelectedCardIds(body.selectedCardIds);
-  const callerText =
-    typeof body.callerText === 'string' ? body.callerText.slice(0, 2000).trim() : '';
-
-  if (selectedCardIds.length === 0 && callerText.length === 0) {
-    return res.status(400).json({
-      error: 'Please tap at least one box or type what the caller said.',
-    });
-  }
-
-  const apiKey = getApiKey();
-  if (!apiKey) {
-    return res.status(500).json({
-      error: 'GEMINI_API_KEY is missing on the server.',
-    });
-  }
-
-  const selectedCardLabels = TAP_CARD_OPTIONS.filter((opt) =>
-    selectedCardIds.includes(opt.id)
-  ).map((opt) => opt.label);
-
   try {
-    const result = await analyzeWithGemini(apiKey, selectedCardLabels, callerText);
-    return res.status(200).json({
-      result,
-      usedFallback: false,
-    });
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'no-store');
+
+    if (req.method !== 'POST') {
+      res.setHeader('Allow', 'POST');
+      return res.status(405).json({ error: 'Method not allowed. Use POST.' });
+    }
+
+    const validation = parseAndValidateBody(req.body);
+    if (validation.error) {
+      return res.status(400).json({ error: validation.error });
+    }
+
+    const { selectedCardIds, callerText } = validation;
+
+    const apiKey = getApiKey();
+    if (!apiKey) {
+      return res.status(500).json({
+        error: 'GEMINI_API_KEY is missing on the server.',
+      });
+    }
+
+    const selectedCardLabels = TAP_CARD_OPTIONS.filter((opt) =>
+      selectedCardIds.includes(opt.id)
+    ).map((opt) => opt.label);
+
+    try {
+      const result = await analyzeWithGemini(apiKey, selectedCardLabels, callerText);
+      return res.status(200).json({
+        result,
+        usedFallback: false,
+      });
+    } catch {
+      const fallbackResult = evaluateLocally(selectedCardIds, callerText);
+      return res.status(200).json({
+        result: fallbackResult,
+        usedFallback: true,
+        fallbackMessage:
+          'We used our fast built-in safety rules so you do not have to wait.',
+      });
+    }
   } catch {
-    const fallbackResult = evaluateLocally(selectedCardIds, callerText);
-    return res.status(200).json({
-      result: fallbackResult,
-      usedFallback: true,
-      fallbackMessage:
-        'We used our fast built-in safety rules so you do not have to wait.',
+    return res.status(500).json({
+      error: 'Unable to complete safety check right now.',
     });
   }
 }

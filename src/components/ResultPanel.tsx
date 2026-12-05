@@ -104,6 +104,7 @@ export function ResultPanel({
     <div className="space-y-6" aria-live="polite">
       <div
         role="status"
+        aria-live="polite"
         className="rounded-2xl border border-slate-300 bg-white px-5 py-3.5 text-slate-800"
       >
         <p className="text-[0.95rem] font-bold text-slate-900">
@@ -198,7 +199,9 @@ export function ResultPanel({
           <button
             type="button"
             onClick={handleReadAloud}
-            className="flex min-h-[56px] w-full sm:w-auto items-center justify-center gap-3 rounded-2xl border-2 border-[#0f4c81] bg-white px-6 py-3 font-bold text-[#0f4c81] transition-colors hover:bg-sky-50"
+            aria-pressed={isSpeaking}
+            aria-label={isSpeaking ? 'Stop reading script aloud' : 'Read script out loud'}
+            className="flex min-h-[56px] w-full sm:w-auto items-center justify-center gap-3 rounded-2xl border-2 border-[#0f4c81] bg-white px-6 py-3 font-bold text-[#0f4c81] transition-colors hover:bg-sky-50 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
           >
             {isSpeaking ? (
               <>
@@ -225,7 +228,8 @@ export function ResultPanel({
       <section aria-label="Help and reporting actions" className="space-y-3 pt-1">
         <a
           href={`tel:${TRUSTED_CONTACTS.helplineNumber}`}
-          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl bg-[#0f4c81] px-6 py-4 font-bold text-white transition-colors hover:bg-[#0c3d68]"
+          aria-label="Call 1930 National Cyber Crime Helpline"
+          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl bg-[#0f4c81] px-6 py-4 font-bold text-white transition-colors hover:bg-[#0c3d68] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <Phone className="h-6 w-6 shrink-0" aria-hidden="true" />
           <span>Call 1930</span>
@@ -235,7 +239,8 @@ export function ResultPanel({
           href={TRUSTED_CONTACTS.cybercrimeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-900 bg-white px-6 py-4 font-bold text-slate-900 transition-colors hover:bg-slate-100"
+          aria-label="Open cybercrime.gov.in reporting portal in a new tab"
+          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-900 bg-white px-6 py-4 font-bold text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <ExternalLink className="h-6 w-6 shrink-0" aria-hidden="true" />
           <span>Open cybercrime.gov.in</span>
@@ -245,7 +250,8 @@ export function ResultPanel({
           href={TRUSTED_CONTACTS.chakshuUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-400 bg-white px-6 py-4 font-bold text-slate-900 transition-colors hover:bg-slate-100"
+          aria-label="Report this scam number on Chakshu portal in a new tab"
+          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-400 bg-white px-6 py-4 font-bold text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <ExternalLink className="h-6 w-6 shrink-0" aria-hidden="true" />
           <span>Report this number on Chakshu</span>
@@ -255,7 +261,8 @@ export function ResultPanel({
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-emerald-800 bg-emerald-50 px-6 py-4 font-bold text-emerald-950 transition-colors hover:bg-emerald-100"
+          aria-label="Send a safety warning to family on WhatsApp in a new tab"
+          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border-2 border-emerald-800 bg-emerald-50 px-6 py-4 font-bold text-emerald-950 transition-colors hover:bg-emerald-100 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <MessageCircle className="h-6 w-6 shrink-0" aria-hidden="true" />
           <span>Send a warning to my family</span>
@@ -264,7 +271,8 @@ export function ResultPanel({
         <button
           type="button"
           onClick={onCheckAgain}
-          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border border-slate-300 bg-slate-100 px-6 py-4 font-bold text-slate-900 transition-colors hover:bg-slate-200"
+          aria-label="Check another call or message"
+          className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border border-slate-300 bg-slate-100 px-6 py-4 font-bold text-slate-900 transition-colors hover:bg-slate-200 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0f4c81]"
         >
           <RotateCcw className="h-6 w-6 shrink-0" aria-hidden="true" />
           <span>Check again</span>
